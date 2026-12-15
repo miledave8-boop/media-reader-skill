@@ -122,7 +122,7 @@ python -m unittest discover -s tests -v
 
 ## Authentication & Responsible Use
 
-- Use `--profile` (`agent-browser`) or `--cookies` / `--cookies-from-browser` (`yt-dlp`) to reuse your own legitimate logged-in sessions locally.
+- Use `--profile` (`agent-browser`) or `--cookies` / `--cookies-from-browser` (`yt-dlp`) to reuse your own legitimate logged-in sessions locally. Use these options at your own risk and take responsibility for the security of your account and session.
 - This tool never attempts to bypass CAPTCHAs, paywalls, or anti-bot challenges; if gated, it reports the block clearly so you can handle it manually.
 - This is an independent third-party project. Use it for personal, research, or authorized tasks in line with copyright and each platform's terms.
 - Keep cookie files and browser profiles private. They carry account access. Review `info.json` for private paths or signed URLs before sharing it.

@@ -120,7 +120,7 @@ python -m unittest discover -s tests -v
 
 ## 合规与使用说明
 
-- 需要登录态时，请使用 `--profile`（`agent-browser`）或 `--cookies` / `--cookies-from-browser`（`yt-dlp`）在本机复用你自己的合法会话。
+- 需要登录态时，请使用 `--profile`（`agent-browser`）或 `--cookies` / `--cookies-from-browser`（`yt-dlp`）在本机复用你自己的合法会话。使用这些选项产生的账号与会话安全风险，由使用者自行承担。
 - 本工具不会绕过验证码、付费墙或反爬验证；遇到风控拦截时会明确提示你手动处理。
 - 本项目由第三方独立维护。请遵守各平台服务条款和版权规范，用于个人学习、研究或获得授权的场景。
 - Cookie 文件和浏览器配置含有账号访问凭据，请仅在本机保管。分享 `info.json` 前，请检查其中是否有个人路径或带签名的链接。
