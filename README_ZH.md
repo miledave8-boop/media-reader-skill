@@ -26,23 +26,48 @@
 | **YouTube** | 支持 | — | — | 官方/自动字幕 | 支持 |
 | **TikTok** | 支持 | 支持（图集兜底） | — | 支持 | 支持 |
 
+**2026-12-15 验证记录。** 在 Windows 上跑通了快速开始里的 MP4 下载和时间戳拼图。抖音、小红书、快手的提取脚本通过了合成样本的离线测试。各平台的在线抓取和登录态抓取待实测。
+
 ---
 
 ## 环境依赖
 
-- **Python 3.10+**
-- **`ffmpeg` & `ffprobe`**（Windows 可用 `winget install Gyan.FFmpeg`；macOS 可用 `brew install ffmpeg`）
-- **`yt-dlp`**（`pip install -U yt-dlp`）—— 负责 YouTube、B站、TikTok 及兜底下载
-- **`agent-browser`**（`npm install -g agent-browser`）—— 负责抖音、小红书、快手及 TikTok 图集兜底
-- **可选**：`faster-whisper`（`pip install faster-whisper`），用于在无字幕时离线转写音频；可通过环境变量 `WHISPER_MODEL_PATH` 指定本地模型目录
+- **Python 3.10+** 用于运行脚本。下面通过 pip 安装外部工具时建议使用 Python 3.12。
+- **`ffmpeg` 和 `ffprobe`** 用于媒体处理。Windows 可用 `winget install Gyan.FFmpeg`，macOS 可用 `brew install ffmpeg`，Ubuntu 可用 `sudo apt install ffmpeg`。
+- **`yt-dlp`** 处理 YouTube、B 站、TikTok 和直链视频。用 `python -m pip install -U "yt-dlp[default]"` 安装或升级。使用 YouTube 时还需按上游说明配置 Deno 等受支持的 JavaScript 运行时。[yt-dlp 配置说明](https://github.com/yt-dlp/yt-dlp/wiki/EJS)
+- **`agent-browser`** 处理抖音、小红书、快手和 TikTok 图集。用 `npm install -g agent-browser` 安装或升级，再运行 `agent-browser install` 准备 Chrome。Linux 的浏览器系统依赖见官方说明。[agent-browser 安装文档](https://agent-browser.dev/installation)
+- **`faster-whisper`** 为可选依赖。需要本地转写时运行 `python -m pip install faster-whisper`。要离线使用，可将 `WHISPER_MODEL_PATH` 指向已下载的模型目录。
 
-随时运行自检命令确认各平台就绪状态：
-
-```bash
-python scripts/media_reader.py doctor
-```
+2026-12-15 的 Windows 环境使用了 Python 3.12.9、FFmpeg 9.0.2、yt-dlp 2026.10.26 和 agent-browser 0.45.0。`doctor` 用于检查本机能找到哪些依赖。
 
 ---
+
+## 快速开始
+
+克隆仓库后先跑环境自检，再用公开的 MP4 示例试一次。这个示例需要 `yt-dlp`、`ffmpeg` 和 `ffprobe`。
+
+```bash
+git clone https://github.com/miledave8-boop/media-reader-skill.git
+cd media-reader-skill
+python scripts/media_reader.py doctor
+python scripts/media_reader.py "https://developer.mozilla.org/shared-assets/videos/flower.mp4" --video --sheet --out ./out/demo
+```
+
+在 `out/demo` 查看 `video.mp4`、`sheet_01.jpg` 和 `info.json`。[示例清单](examples/info.json)摘录自一次成功运行，文件路径已改成便于分享的相对路径。[MDN 视频来源](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video)
+
+---
+
+## 安装为 Agent 技能
+
+把整个仓库放进对应的技能目录，保留 `SKILL.md` 和 `scripts/`。下表路径相对于你要使用此技能的项目根目录。
+
+| 宿主 | 技能目录 | 说明 |
+|---|---|---|
+| Codex | `.agents/skills/media-reader/` | [Codex 安装位置](https://developers.openai.com/api/reference/cli) |
+| Claude Code | `.claude/skills/media-reader/` | [Claude Code 技能目录](https://code.claude.com/docs/en/skills#choose-where-skills-load) |
+| Cursor | `.cursor/skills/media-reader/` | [Cursor 技能路径](https://forum.cursor.com/t/cursor-folders-in-multi-root-workspaces/158433/2) |
+
+在该项目中开启新会话，把作品链接发给 Agent，并请它使用 `media-reader`。Antigravity 或 OpenClaw 用户可把整个文件夹放入对应宿主的技能目录。
 
 ## 快速使用
 
@@ -85,11 +110,20 @@ out/
 
 ---
 
+## 运行测试
+
+完整离线测试需要 FFmpeg、FFprobe 和 Node.js。Node.js 用来运行适配器的 JavaScript，输入是合成的页面数据与 API 响应。媒体测试用脚本生成的片段。推送或打开拉取请求时，GitHub Actions 会在 Windows 和 Ubuntu 上分别用 Python 3.10、3.12 跑测试。
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## 合规与使用说明
 
-- 需要登录态时，请使用 `--profile` 或 `--cookies-from-browser` 复用你自己在正常浏览器中的合法会话。
+- 需要登录态时，请使用 `--profile`（`agent-browser`）或 `--cookies` / `--cookies-from-browser`（`yt-dlp`）在本机复用你自己的合法会话。
 - 本工具不会绕过验证码、付费墙或反爬验证；遇到风控拦截时会明确提示你手动处理。
-- 请遵守各平台服务条款与版权规范，仅用于个人学习、研究与合法授权场景。
+- 本项目由第三方独立维护。请遵守各平台服务条款和版权规范，用于个人学习、研究或获得授权的场景。
+- Cookie 文件和浏览器配置含有账号访问凭据，请仅在本机保管。分享 `info.json` 前，请检查其中是否有个人路径或带签名的链接。
 
 ## 开源协议
 

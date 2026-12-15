@@ -1,0 +1,36 @@
+{
+  "pathname": "/discovery/item/111111111111111111111111",
+  "window": {
+    "__INITIAL_STATE__": {
+      "note": {
+        "_rawValue": {
+          "noteDetailMap": {
+            "000000000000000000000000": {
+              "note": {"noteId": "000000000000000000000000", "title": "Another note"}
+            },
+            "111111111111111111111111": {
+              "note": {
+                "_value": {
+                  "noteId": "111111111111111111111111",
+                  "title": "Demo Live Photo note",
+                  "imageList": [
+                    {"urlDefault": "http://media.example.invalid/image01.webp", "urlPre": "https://media.example.invalid/image01.webp"},
+                    {
+                      "infoList": [{"url": "https://media.example.invalid/image02.webp"}],
+                      "stream": {
+                        "h264": [{"masterUrl": "https://media.example.invalid/live02.mp4", "backupUrls": ["https://media.example.invalid/live02-backup.mp4"]}]
+                      }
+                    }
+                  ]
+                }
+              },
+              "comments": {
+                "list": [{"userInfo": {"nickname": "Demo viewer"}, "content": "Demo note comment", "likeCount": "3"}]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

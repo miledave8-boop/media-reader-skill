@@ -1,0 +1,34 @@
+{
+  "window": {
+    "__DY_ID__": "7000000000000000001",
+    "__DY_COMMENT_COUNT__": 2,
+    "__DY_AUTHOR_UID__": "demo-author"
+  },
+  "responses": {
+    "/aweme/v1/web/aweme/detail/?aweme_id=7000000000000000001&aid=6383&device_platform=webapp": {
+      "status_code": 0,
+      "aweme_detail": {
+        "desc": "Demo carousel",
+        "author": {"nickname": "Demo author", "uid": "demo-author"},
+        "images": [
+          {"url_list": ["https://media.example.invalid/image01.webp"]},
+          {
+            "url_list": ["https://media.example.invalid/image02.webp", "https://media.example.invalid/image02.webp"],
+            "video": {
+              "duration": 1800,
+              "play_addr_h264": {"url_list": ["https://media.example.invalid/live02.mp4"]},
+              "play_addr": {"url_list": ["https://media.example.invalid/live02.mp4", "https://media.example.invalid/live02-backup.mp4"]}
+            }
+          }
+        ]
+      }
+    },
+    "/aweme/v1/web/comment/list/?aweme_id=7000000000000000001&cursor=0&count=2&aid=6383&device_platform=webapp": {
+      "status_code": 0,
+      "comments": [
+        {"user": {"uid": "demo-author", "nickname": "Demo author"}, "stick_position": 1, "text": "Demo pinned comment"},
+        {"user": {"uid": "demo-viewer", "nickname": "Demo viewer"}, "text": "Demo reply", "digg_count": 2}
+      ]
+    }
+  }
+}

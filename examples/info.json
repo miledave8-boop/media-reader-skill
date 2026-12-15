@@ -1,0 +1,14 @@
+{
+  "platform": "generic",
+  "id": "flower",
+  "url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4",
+  "ok": true,
+  "content_type": "video",
+  "title": "flower",
+  "duration_sec": 5.05,
+  "saved_files": {
+    "video": "video.mp4",
+    "sheets": ["sheet_01.jpg"]
+  },
+  "warnings": []
+}

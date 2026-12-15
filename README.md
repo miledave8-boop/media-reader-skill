@@ -26,31 +26,48 @@ Most AI web tools stop at page metadata, a single screenshot, or the first image
 | **YouTube** | Yes | — | — | Yes | Yes |
 | **TikTok** | Yes | Yes (Slideshow) | — | Yes | Yes |
 
+**Verification on 2026-12-15.** On Windows, the quick-start MP4 downloaded successfully and generated a timestamped sheet. The Douyin, Xiaohongshu, and Kuaishou extraction scripts passed offline tests with synthetic fixtures. Live platform checks, including authenticated captures, are pending.
+
 ---
 
 ## Prerequisites
 
-- **Python 3.10+**
+- **Python 3.10+** for the reader. Use Python 3.12 for the pip installation below.
 - **`ffmpeg` & `ffprobe`** (`winget install Gyan.FFmpeg` / `brew install ffmpeg` / `apt install ffmpeg`)
-- **`yt-dlp`** (`pip install -U yt-dlp`) — handles YouTube, Bilibili, TikTok, and fallback streams
-- **`agent-browser`** (`npm install -g agent-browser`) — handles Douyin, Xiaohongshu, Kuaishou, and TikTok slideshows
-- **Optional**: `faster-whisper` (`pip install faster-whisper`) for offline audio transcription when subtitles are absent
+- **`yt-dlp`** handles YouTube, Bilibili, TikTok, and direct video URLs. Install or upgrade with `python -m pip install -U "yt-dlp[default]"`. For YouTube, also set up a supported JavaScript runtime such as Deno. [yt-dlp runtime setup](https://github.com/yt-dlp/yt-dlp/wiki/EJS)
+- **`agent-browser`** handles Douyin, Xiaohongshu, Kuaishou, and TikTok slideshows. Run `npm install -g agent-browser` to install or upgrade the CLI, then run `agent-browser install` to set up Chrome. On Linux, see the browser's system dependency instructions. [agent-browser installation](https://agent-browser.dev/installation)
+- **`faster-whisper`** is optional. Install with `python -m pip install faster-whisper` for local audio transcription. Set `WHISPER_MODEL_PATH` to a downloaded model directory to use it offline.
 
-Verify your setup anytime with:
+Windows environment on 2026-12-15 used Python 3.12.9, FFmpeg 9.0.2, yt-dlp 2026.10.26, and agent-browser 0.45.0. `doctor` checks which dependencies are present.
+
+---
+
+## Quick Start
+
+Clone the repository, run `doctor`, and try the public MP4 sample. This example uses `yt-dlp`, `ffmpeg`, and `ffprobe`.
 
 ```bash
+git clone https://github.com/miledave8-boop/media-reader-skill.git
+cd media-reader-skill
 python scripts/media_reader.py doctor
+python scripts/media_reader.py "https://developer.mozilla.org/shared-assets/videos/flower.mp4" --video --sheet --out ./out/demo
 ```
+
+Look for `video.mp4`, `sheet_01.jpg`, and `info.json` under `out/demo`. The [sample manifest](examples/info.json) shows the relevant fields from a successful run with paths made relative for sharing. [MDN sample source](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video)
 
 ---
 
 ## Installation as an Agent Skill
 
-Copy or symlink this repository into your agent's skills directory (works with Claude Code, Cursor, Codex, Antigravity, OpenClaw, and other `SKILL.md`-compatible agents):
+Place the whole repository in the skill folder for your host, including `SKILL.md` and `scripts/`. These paths are relative to the project where you want to use the skill.
 
-```bash
-git clone https://github.com/miledave8-boop/media-reader-skill.git
-```
+| Host | Skill folder | Guide |
+|---|---|---|
+| Codex | `.agents/skills/media-reader/` | [Codex skill install paths](https://developers.openai.com/api/reference/cli) |
+| Claude Code | `.claude/skills/media-reader/` | [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load) |
+| Cursor | `.cursor/skills/media-reader/` | [Cursor skill paths](https://forum.cursor.com/t/cursor-folders-in-multi-root-workspaces/158433/2) |
+
+Open a new agent session in that project and ask it to use `media-reader` with a post URL. For Antigravity or OpenClaw, place the folder in that host's skill directory.
 
 ---
 
@@ -95,11 +112,20 @@ out/
 
 ---
 
+## Tests
+
+Install FFmpeg, FFprobe, and Node.js to run the full offline suite. Node.js runs the adapter JavaScript against synthetic page state and API responses. The media tests use generated clips. The GitHub Actions workflow runs on Windows and Ubuntu with Python 3.10 and 3.12 for pushes and pull requests.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Authentication & Responsible Use
 
 - Use `--profile` (`agent-browser`) or `--cookies` / `--cookies-from-browser` (`yt-dlp`) to reuse your own legitimate logged-in sessions locally.
 - This tool never attempts to bypass CAPTCHAs, paywalls, or anti-bot challenges; if gated, it reports the block clearly so you can handle it manually.
-- Respect copyright and each platform's Terms of Service.
+- This is an independent third-party project. Use it for personal, research, or authorized tasks in line with copyright and each platform's terms.
+- Keep cookie files and browser profiles private. They carry account access. Review `info.json` for private paths or signed URLs before sharing it.
 
 ## License
 
